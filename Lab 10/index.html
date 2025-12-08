@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Тест — без модулей</title>
+  <style>
+    body{background:#111;color:#fff;font-family:Arial;padding:20px}
+    input,button{display:block;margin:8px 0;padding:8px;width:300px}
+    #result{margin-top:12px;padding:10px;background:#222;border-radius:6px}
+  </style>
+</head>
+<body>
+  <h2>Тест: calcDamage без модулей</h2>
+  <input id="weaponInput" placeholder="Название оружия">
+  <input id="damageInput" type="number" placeholder="Базовый урон">
+  <input id="multiplierInput" type="number" step="0.1" placeholder="Множитель">
+  <button id="calcBtn">Рассчитать</button>
+  <div id="result"></div>
+
+  <script>
+    // та же логика, но прямо в файле
+    function calcDamage(base, multiplier){ return base * multiplier; }
+    function formatResult(weapon, dmg){ return 'Оружие: ' + weapon + '<br>Итоговый урон: <b>' + dmg.toFixed(1) + '</b>'; }
+
+    const weaponInput = document.getElementById("weaponInput");
+    const damageInput = document.getElementById("damageInput");
+    const multiplierInput = document.getElementById("multiplierInput");
+    const result = document.getElementById("result");
+
+    document.getElementById("calcBtn").addEventListener("click", () => {
+      const weapon = weaponInput.value.trim();
+      const baseDamage = Number(damageInput.value);
+      const multiplier = Number(multiplierInput.value);
+
+      if (!weapon || !baseDamage || !multiplier) {
+        result.innerHTML = "❗ Заполните все поля корректно";
+        return;
+      }
+
+      const finalDamage = calcDamage(baseDamage, multiplier);
+      result.innerHTML = formatResult(weapon, finalDamage);
+    });
+  </script>
+</body>
+</html>
